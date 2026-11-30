@@ -17,9 +17,7 @@ class Article(LanceModel):
 
 
 class Prompt(BaseModel):
-    prompt: str = Field(
-        description="prompt from user, if empty consider prompt as missing"
-    )
+    prompt: str = Field(description="prompt from user, if empty consider prompt as missing")
 
 
 class RagResponse(BaseModel):
