@@ -16,7 +16,7 @@ def setup_vector_db(path):
 
 def ingest_docs_to_vector_db(table):
     for file in DATA_PATH.glob("*.txt"):
-        with open(file, "r") as f:
+        with open(file) as f:
             content = f.read()
 
         doc_id = file.stem
