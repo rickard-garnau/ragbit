@@ -18,6 +18,7 @@ resource "azurerm_container_app" "api" {
       cpu    = 1.0
       memory = "2Gi"
     }
+    
   }
 
   ingress {
@@ -27,5 +28,14 @@ resource "azurerm_container_app" "api" {
       percentage      = 100
       latest_revision = true
     }
+  }
+  
+    lifecycle {
+    ignore_changes = [
+      template[0].container[0].image,
+      template[0].container[0].env,
+      secret,
+      registry,
+    ]
   }
 }
