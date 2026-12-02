@@ -47,6 +47,8 @@ jobs:
             - name: Deploy backend to Container App
               uses: azure/container-apps-deploy-action@v1
               with:
+                  acrUsername: ${{ secrets.REGISTRY_USERNAME }}
+                  acrPassword: ${{ secrets.REGISTRY_PASSWORD }}
                   acrName: ${{ secrets.REGISTRY_USERNAME }}
                   containerAppName: ragbit-api
                   resourceGroup: rg-ragbit
