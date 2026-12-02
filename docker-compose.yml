@@ -9,7 +9,7 @@ services:
     # injects variables from .env into the container that we spin up
     env_file:
       - .env
-    image: backend:v1
+    image: acrdemosn757h.azurecr.io/backend:latest
 
     
   frontend:
