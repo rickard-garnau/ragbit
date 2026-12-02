@@ -23,4 +23,4 @@ services:
       - backend
     environment:
       - API_URL=http://backend:8000
-    image: frontend:v1
+    image: acrdemosn757h.azurecr.io/frontend:latest
