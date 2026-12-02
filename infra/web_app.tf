@@ -21,9 +21,10 @@ resource "azurerm_linux_web_app" "webapp" {
   }
   identity { type = "SystemAssigned" }
 
-  app_settings = {
+    app_settings = {
     "WEBSITES_PORT"    = "8501"
     "DOCKER_ENABLE_CI" = "true" # makes docker pull everytime we push to acr as acr will alert app services
+    "API_URL"          = "https://${azurerm_container_app.api.ingress[0].fqdn}"
   }
 }
 
